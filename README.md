@@ -36,12 +36,10 @@ pac **1200** · ark **2000** · inv **1500** · snk **250** — modifiables dans
 
 ## Technique
 
-- Dossier : `/root/.openclaw/workspace/noel-arcade/`
-  - `server.js` — serveur Node sans dépendance (API, SSE, statique, admin)
-  - `public/` — index.html, app.js, style.css, admin.html, tv.html, games/*.js, qr.png, police pixel
-  - `data/state.json` — toute la donnée (joueurs, scores, config, clé admin)
-- Service : `noel-arcade.service` (systemd, port 3110, `/usr/bin/node`, `Restart=always`)
-- Nginx : bloc `location /noel/` dans `/etc/nginx/sites-enabled/openclaw` (proxy 127.0.0.1:3110, `proxy_buffering off` pour le SSE)
+- `server.js` — serveur Node sans dépendance (API, SSE, statique, admin)
+- `public/` — index.html, app.js, style.css, admin.html, tv.html, games/*.js, qr.png, police pixel
+- `data/state.json` — toute la donnée (joueurs, scores, config, clé admin) — non versionné
+- Déploiement : service systemd (port 3110) derrière un reverse-proxy nginx sur `/noel/` avec `proxy_buffering off` pour le SSE
 - Aucun npm nécessaire. Dev local : `cd noel-arcade && node server.js` → http://127.0.0.1:3110
 - Sauvegarde : copier `data/state.json`. Reset complet : admin → « Supprimer tous les joueurs »,
   ou arrêter le service et supprimer `data/state.json` (régénère une clé admin aléatoire).
@@ -59,4 +57,3 @@ pac **1200** · ark **2000** · inv **1500** · snk **250** — modifiables dans
 ## Fichiers de référence
 
 - QR code : `public/qr.png` → pointe sur https://ego-strategy-partner.com/noel/
-- Sauvegarde nginx avant ajout : `/root/.openclaw/workspace/backups/nginx-openclaw.bak_avant_noel_20261222_223126`
