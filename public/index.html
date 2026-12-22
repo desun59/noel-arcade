@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOËL ARCADE — Tournoi 8 bits</title>
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="crt"></div>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand pixel"><span class="tree">🎄</span> <span id="brandTitle">NOËL ARCADE</span></div>
+    <div class="pot pixel" id="potBadge">CAGNOTTE 100 €</div>
+  </div>
+
+  <!-- ===== INSCRIPTION ===== -->
+  <section id="screen-join" class="screen active">
+    <div class="hero">
+      <h1 class="pixel">NOËL <span class="accent">ARCADE</span></h1>
+      <div class="tagline">Cette année, pas de cadeau sous le sapin.<br><b>4 épreuves rétro</b>, une cagnotte de <b>100 €</b>, et un seul champion à sacrer.</div>
+      <div class="chips pixel">
+        <span class="chip">4 ÉPREUVES</span>
+        <span class="chip">60 S CHACUNE</span>
+        <span class="chip">1 ESSAI</span>
+        <span class="chip">100 € À GAGNER</span>
+      </div>
+    </div>
+    <div class="join-box">
+      <form id="joinForm" autocomplete="off">
+        <label class="pixel" for="nameInput">ENTRE TON PRÉNOM POUR REJOINDRE LE TOURNOI</label>
+        <div class="join-row">
+          <input type="text" id="nameInput" name="name" maxlength="18" autocapitalize="words" placeholder="Ton prénom" required>
+          <button class="btn" type="submit" id="joinBtn">JOUER</button>
+        </div>
+        <div class="msg" id="joinMsg"></div>
+      </form>
+      <div class="note" style="margin-top:12px;text-align:center">Les jeux se jouent au doigt (ou flèches + espace).<br>Un seul essai par épreuve — fais chauffer les pouces. 🔥</div>
+    </div>
+  </section>
+
+  <!-- ===== LOBBY ===== -->
+  <section id="screen-lobby" class="screen">
+    <div id="lobbyContent"></div>
+  </section>
+
+  <footer>
+    Un seul essai par épreuve · <a href="tv.html">Écran TV</a> · <a href="admin.html">Organisateur</a>
+  </footer>
+</div>
+
+<!-- ===== ECRAN DE JEU ===== -->
+<div id="screen-game">
+  <div class="game-top">
+    <button class="quit" id="btnQuit">← QUITTER</button>
+    <div class="gtitle" id="gameTitle"></div>
+    <button class="quit" id="btnPause">⏸</button>
+  </div>
+  <div class="game-hud">
+    <div class="hud-item">⏱ <b id="hudTime">60</b>s</div>
+    <div class="timer" id="timerBar"><i></i></div>
+    <div class="hud-item">SCORE <b id="hudScore">0</b></div>
+    <div class="hud-item lives" id="hudLives">♥♥♥</div>
+  </div>
+  <div class="game-stage">
+    <div class="game-frame" id="gameFrame">
+      <canvas id="gameCanvas"></canvas>
+      <div class="overlay hidden" id="gameOverlay"></div>
+    </div>
+  </div>
+  <div class="game-hint" id="gameHint"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="games/common.js"></script>
+<script src="games/pac.js"></script>
+<script src="games/ark.js"></script>
+<script src="games/invaders.js"></script>
+<script src="games/snake.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
